@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cremas | Lorana</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<button type="button" class="btn-carrito-flotante" onclick="alternarCarrito()" aria-label="Abrir carrito">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+    </svg>
+    <span id="contador-carrito" class="contador-carrito">0</span>
+  </button>
+
+  <aside class="panel-carrito desplegable-oculto" id="panel-carrito" aria-label="Carrito de compras">
+    <div class="cabecera-carrito">
+      <h2>Tu carrito</h2>
+      <button type="button" class="btn-cerrar-carrito" onclick="alternarCarrito()" aria-label="Cerrar carrito">&times;</button>
+    </div>
+
+    <div id="lista-carrito"></div>
+
+    <div class="opciones-envio">
+      <label>
+        <input type="radio" name="tipoEnvio" value="sin" checked onchange="renderizarCarrito()">
+        Sin envío a domicilio ($0.00)
+      </label>
+      <label>
+        <input type="radio" name="tipoEnvio" value="con" onchange="renderizarCarrito()">
+        Con envío a domicilio (+$2.50)
+      </label>
+    </div>
+
+    <div class="resumen-totales">
+      <p>Subtotal: <strong id="subtotal-texto">$0.00</strong></p>
+      <p>Envío: <strong id="envio-texto">$0.00</strong></p>
+      <p class="total-final">Total a pagar: <strong id="total-texto">$0.00</strong></p>
+    </div>
+
+    <div class="acciones-carrito">
+      <button type="button" class="btn-vaciar" onclick="vaciarCarrito()">Vaciar</button>
+      <a href="carrito.html" class="btn-pagina-carrito">Ver en página</a>
+      <button type="button" class="btn-pedir" onclick="enviarPedidoWhatsApp()">Pedir por WhatsApp</button>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+
+<body>
+  <a href="esmaltes.html" class="enlace-siguiente">Siguiente</a>
+
+  <header class="encabezado-tienda">
+    <h1>Cremas</h1>
+    <p class="subtitulo-tienda">Cremas Lorana — cuidado e hidratación diaria</p>
+    <a href="index.html" class="enlace-volver">&larr; Volver al inicio</a>
+  </header>
+
+  <main class="grid-productos">
+    <article class="tarjeta-producto">
+      <img src="crema1.jpg" alt="Crema Hidratante 1 de Lorana" class="foto-producto">
+      <h2 class="nombre-producto">Crema Hidratante 1</h2>
+      <p class="desc-producto">Textura suave de rápida absorción para mantener la piel hidratada.</p>
+      <p class="precio-producto">$8.50</p>
+      <button type="button" class="btn-pedir" onclick="agregarAlCarrito('Crema Hidratante 1', 8.50)">Agregar al carrito</button>
+    </article>
+
+    <article class="tarjeta-producto">
+      <img src="crema2.jpg" alt="Crema Nutritiva 2 de Lorana" class="foto-producto">
+      <h2 class="nombre-producto">Crema Nutritiva 2</h2>
+      <p class="desc-producto">Fórmula reconfortante pensada para el cuidado diario de la piel.</p>
+      <p class="precio-producto">$9.00</p>
+      <button type="button" class="btn-pedir" onclick="agregarAlCarrito('Crema Nutritiva 2', 9.00)">Agregar al carrito</button>
+    </article>
+
+    <article class="tarjeta-producto">
+      <img src="crema3.jpg" alt="Crema Suavizante 3 de Lorana" class="foto-producto">
+      <h2 class="nombre-producto">Crema Suavizante 3</h2>
+      <p class="desc-producto">Acompaña tu rutina diaria dejando una sensación tersa y natural.</p>
+      <p class="precio-producto">$9.50</p>
+      <button type="button" class="btn-pedir" onclick="agregarAlCarrito('Crema Suavizante 3', 9.50)">Agregar al carrito</button>
+    </article>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

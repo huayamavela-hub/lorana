@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Esmaltes</title>
+   <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+   <a href="index.html" class="enlace-siguiente">Siguiente</a>
+
+  <header class="encabezado-tienda">
+    <h1>Esmaltes</h1>
+    <p class="subtitulo-tienda">Elegantes y discretos</p>
+    <nav class="navegacion-secciones" aria-label="Secciones de la tienda">
+      <a href="index.html" class="enlace-volver">&larr; Volver al inicio</a>
+      <a href="cremas.html" class="enlace-volver">&larr; Ir a Cremas</a>
+    </nav>
+  </header>>
+
+  <main class="grid-productos">
+    <article class="tarjeta-producto">
+      <img src="esmalte1.jpg" alt="Esmalte 1 de Lorana" class="foto-producto">
+      <h2 class="nombre-producto">Esmalte Elegante 1</h2>
+      <p class="desc-producto">Acabado delicado y discreto para un estilo natural en tus uñas.</p>
+      <p class="precio-producto">$5.50</p>
+      <button type="button" class="btn-pedir" onclick="agregarAlCarrito('Esmalte Elegante 1', 5.50)">
+  Agregar al carrito
+</button>
+    </article>
+
+    <article class="tarjeta-producto">
+      <img src="esmalte2.jpg" alt="Esmalte 2 de Lorana" class="foto-producto">
+      <h2 class="nombre-producto">Esmalte Discreto 2</h2>
+      <p class="desc-producto">Tono suave y armónico pensado para acompañar tu día a día.</p>
+      <p class="precio-producto">$6.00</p>
+      <button type="button" class="btn-pedir" onclick="agregarAlCarrito('Esmalte Discreto 2', 6.00)">
+  Agregar al carrito
+</button>
+    </article>
+
+    <article class="tarjeta-producto">
+      <img src="esmalte3.jpg" alt="Esmalte 3 de Lorana" class="foto-producto">
+      <h2 class="nombre-producto">Esmalte Clásico 3</h2>
+      <p class="desc-producto">Brillo sutil y prolijo para lucir manos cuidadas sin exagerar.</p>
+      <p class="precio-producto">$6.50</p>
+      <button type="button" class="btn-pedir" onclick="agregarAlCarrito('Esmalte Clásico 3', 6.50)">
+  Agregar al carrito
+</button>
+    </article>
+  </main>
+  <button type="button" class="btn-carrito-flotante" onclick="alternarCarrito()" aria-label="Abrir carrito">
+    <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="9" cy="21" r="1"></circle>
+      <circle cx="20" cy="21" r="1"></circle>
+      <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+    </svg>
+    <span id="contador-carrito" class="contador-carrito">0</span>
+  </button>
+
+  <aside class="panel-carrito desplegable-oculto" id="panel-carrito" aria-label="Carrito de compras">
+    <div class="cabecera-carrito">
+      <h2>Tu carrito</h2>
+      <button type="button" class="btn-cerrar-carrito" onclick="alternarCarrito()" aria-label="Cerrar carrito">&times;</button>
+    </div>
+
+    <div id="lista-carrito"></div>
+
+    <div class="opciones-envio">
+      <label>
+        <input type="radio" name="tipoEnvio" value="sin" checked onchange="renderizarCarrito()">
+        Sin envío a domicilio ($0.00)
+      </label>
+      <label>
+        <input type="radio" name="tipoEnvio" value="con" onchange="renderizarCarrito()">
+        Con envío a domicilio (+$2.50)
+      </label>
+    </div>
+<div class="resumen-totales">
+      <p>Subtotal: <strong id="subtotal-texto">$0.00</strong></p>
+      <p>Envío: <strong id="envio-texto">$0.00</strong></p>
+      <p class="total-final">Total a pagar: <strong id="total-texto">$0.00</strong></p>
+    </div>
+
+    <div class="acciones-carrito">
+      <button type="button" class="btn-vaciar" onclick="vaciarCarrito()">Vaciar</button>
+      <a href="carrito.html" class="btn-pagina-carrito">Ver en página</a>
+      <button type="button" class="btn-pedir" onclick="enviarPedidoWhatsApp()">Pedir por WhatsApp</button>
+    </div>
+  </aside>
+    
+
+
+  <script src="script.js"></script>
+
+
+</body>
+</html>
